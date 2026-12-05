@@ -1,3 +1,4 @@
+yaml
 name: Compilar APK
 
 on:
@@ -7,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Beltzelur/beltzelur
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,4 +25,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Beltzelur-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: Beltzelur/beltzelur/app/build/outputs/apk/debug/*.apk
